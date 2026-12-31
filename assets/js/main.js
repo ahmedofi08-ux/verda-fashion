@@ -444,6 +444,16 @@
       }
     });
 
+    setInterval(function () {
+      if (document.hidden || V.parseRoute().name === 'admin' || document.body.classList.contains('modal-open')) return;
+      V.fetchRemoteCatalog(false).then(function (applied) {
+        if (applied) {
+          V.syncChrome(V.parseRoute().name);
+          V.rerender({ keepScroll: true });
+        }
+      });
+    }, 120000);
+
     document.addEventListener('click', handleGlobalClick);
     document.addEventListener('submit', handleGlobalSubmit);
     document.addEventListener('input', handleGlobalInput);
