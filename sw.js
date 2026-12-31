@@ -1,5 +1,5 @@
 /* أزياء فيردا — عامل الخدمة للتخزين المؤقت والعمل دون اتصال */
-const CACHE_NAME = 'verda-store-v3';
+const CACHE_NAME = 'verda-store-v4';
 
 const CORE_ASSETS = [
   './',
