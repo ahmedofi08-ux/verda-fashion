@@ -805,6 +805,77 @@
     '</section>';
   };
 
+  V.tryonHtml = function () {
+    const opts = V.state.products.map(function (p) {
+      return '<option value="' + p.id + '">' + V.esc(p.name) + '</option>';
+    }).join('');
+    return '<section class="tryon">' +
+      '<div class="closet-head">' + V.icon('sparkles') + '<h3>تجربة الملابس</h3></div>' +
+      '<p class="muted-text">ارفعي صورة واضحة لكِ، واختاري قطعة لترَي تقريبًا كيف تظهر عليكِ. الصورة تبقى على جهازكِ ولا تُرسل إلى أي جهة.</p>' +
+      '<div class="tryon-grid">' +
+        '<div class="tryon-controls">' +
+          '<label class="field"><span>صورتكِ</span><input type="file" id="tryon-file" accept="image/*" class="input"></label>' +
+          '<label class="field"><span>القطعة</span><select id="tryon-product" class="select">' + opts + '</select></label>' +
+          '<button type="button" class="btn btn-outline" data-tryon-save="1">حفظ المعاينة</button>' +
+          '<small class="field-hint">هذه معاينة تقريبية وليست تجربة دقيقة.</small>' +
+        '</div>' +
+        '<div class="tryon-stage"><canvas id="tryon-canvas" width="600" height="800"></canvas><p id="tryon-msg" class="muted-text">اختاري صورتكِ لتبدأ المعاينة.</p></div>' +
+      '</div>' +
+    '</section>';
+  };
+
+  V._tryonPhoto = null;
+
+  V.tryonLoad = function (file) {
+    if (!file || !/^image\//.test(file.type)) return;
+    const img = new Image();
+    img.onload = function () {
+      V._tryonPhoto = img;
+      const msg = document.getElementById('tryon-msg');
+      if (msg) msg.hidden = true;
+      V.tryonDraw();
+    };
+    img.src = URL.createObjectURL(file);
+  };
+
+  V.tryonDraw = function () {
+    const canvas = document.getElementById('tryon-canvas');
+    const sel = document.getElementById('tryon-product');
+    if (!canvas || !sel) return;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#f5efe9';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (!V._tryonPhoto) return;
+    const img = V._tryonPhoto;
+    const r = Math.min(canvas.width / img.width, canvas.height / img.height);
+    const w = img.width * r, h = img.height * r;
+    ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+    const prod = V.getProduct(Number(sel.value));
+    if (!prod) return;
+    const pimg = new Image();
+    pimg.onload = function () {
+      const pw = 340;
+      const ph = Math.min(pimg.height * pw / pimg.width, 480);
+      ctx.globalAlpha = 0.85;
+      ctx.drawImage(pimg, (canvas.width - pw) / 2, 230, pw, ph);
+      ctx.globalAlpha = 1;
+    };
+    pimg.src = V.productImgSrc(prod);
+  };
+
+  V.tryonSave = function () {
+    const canvas = document.getElementById('tryon-canvas');
+    if (!canvas || !V._tryonPhoto) { V.toast('اختاري صورتكِ أولًا.', 'info'); return; }
+    try {
+      const link = document.createElement('a');
+      link.download = 'معاينة-فيردا.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    } catch (e) {
+      V.toast('تعذّر حفظ المعاينة من هذا المتصفح.', 'error');
+    }
+  };
+
   /* ---------------- ACCOUNT ---------------- */
   function statusTimelineMini(order) {
     return orderTimelineHtml(order);
@@ -832,10 +903,13 @@
       '<a href="#/account?tab=orders" class="account-tab' + (tab === 'orders' ? ' is-active' : '') + '">' + V.icon('box') + ' طلباتي <span class="tab-count">' + V.state.orders.length + '</span></a>' +
       '<a href="#/account?tab=favorites" class="account-tab' + (tab === 'favorites' ? ' is-active' : '') + '">' + V.icon('heart') + ' المفضلة <span class="tab-count">' + V.state.favorites.length + '</span></a>' +
       '<a href="#/account?tab=closet" class="account-tab' + (tab === 'closet' ? ' is-active' : '') + '">' + V.icon('sparkles') + ' خزانتي الذكية</a>' +
+      '<a href="#/account?tab=tryon" class="account-tab' + (tab === 'tryon' ? ' is-active' : '') + '">' + V.icon('sparkles') + ' تجربة الملابس</a>' +
     '</div>';
 
     if (tab === 'closet') {
       html += V.closetHtml();
+    } else if (tab === 'tryon') {
+      html += V.tryonHtml();
     } else if (tab === 'orders') {
       const highlight = params.highlight || '';
       const list = V.state.orders;

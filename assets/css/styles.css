@@ -2040,4 +2040,19 @@ a.chip--soft:hover { background: var(--brand-soft-2); }
   .qa-bottom { flex-direction: column; align-items: stretch; }
   .qa-bottom .qty-control { justify-content: space-between; }
   .install-help-grid { grid-template-columns: 1fr; }
+  .tryon-grid { grid-template-columns: 1fr; }
 }
+
+.closet-head { display: flex; align-items: center; gap: 8px; margin: 18px 0 12px; color: var(--brand); }
+.closet-head h3 { margin: 0; font-size: 18px; }
+.closet-owned, .closet-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.closet-item { display: block; text-decoration: none; color: var(--ink); font-size: 13px; text-align: center; }
+.closet-item img, .closet-item .img-ph { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-sm); background: var(--brand-soft); }
+.closet-pick { display: block; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; font-size: 13px; }
+.closet-pair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; margin-bottom: 8px; }
+.closet-pair img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-xs); }
+.closet-pair b { color: var(--gold-dark); font-size: 18px; }
+.tryon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.tryon-controls { display: grid; gap: 12px; }
+.tryon-stage { background: var(--gold-soft); border-radius: var(--radius); padding: 12px; text-align: center; }
+#tryon-canvas { width: 100%; height: auto; border-radius: var(--radius-sm); background: #f5efe9; display: block; }

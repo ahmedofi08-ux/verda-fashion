@@ -376,6 +376,8 @@
       return;
     }
 
+    if (t.closest('[data-tryon-save]')) { e.preventDefault(); V.tryonSave(); return; }
+
     const locBtn = t.closest('[data-get-location]');
     if (locBtn) {
       e.preventDefault();
@@ -420,6 +422,9 @@
   }
 
   function handleGlobalChange(e) {
+    const t = e.target;
+    if (t && t.id === 'tryon-file') { V.tryonLoad(t.files && t.files[0]); return; }
+    if (t && t.id === 'tryon-product') { V.tryonDraw(); return; }
     V.handleViewEvent('change', e);
     V.admin.handle('change', e);
   }
