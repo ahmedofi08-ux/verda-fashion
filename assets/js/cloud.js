@@ -172,7 +172,7 @@
       id: 'nord_' + o.id,
       title: 'طلب جديد ' + o.id,
       body: (o.customer && o.customer.name ? o.customer.name : 'زبونة') + ' — ' + V.money(o.total),
-      link: '#/admin?tab=orders',
+      link: V.waUrl('🛍️ طلب جديد ' + o.id + '\n' + (o.items || []).map(function (i) { return i.name + ' (' + i.size + ')×' + i.qty; }).join('، ') + '\nالإجمالي: ' + V.money(o.total) + '\nالزبونة: ' + ((o.customer && o.customer.name) || '') + ' - ' + ((o.customer && o.customer.phone) || '')),
       icon: 'bag',
       read: false,
       time: Date.now()

@@ -758,6 +758,53 @@
     V.toast('تم تسجيل طلبكِ ' + order.id + ' بنجاح 🌸', 'success');
   }
 
+  V.closetHtml = function () {
+    const owned = [];
+    const seen = {};
+    V.state.orders.filter(function (o) { return o.status !== 'cancelled'; }).forEach(function (o) {
+      (o.items || []).forEach(function (it) {
+        const p = V.getProduct(it.productId);
+        if (p && !seen[p.id]) { seen[p.id] = true; owned.push(p); }
+      });
+    });
+
+    if (!owned.length) {
+      return '<div class="empty-state empty-state--card">' + V.icon('sparkles') + '<h3>خزانتي الذكية فارغة</h3><p>ستظهر هنا القطع التي اشتريتِها من التطبيق، مع اقتراحات لتنسيقها مع قطع جديدة.</p><a href="#/shop" class="btn btn-primary">تسوّقي الآن</a></div>';
+    }
+
+    const pairs = {
+      'بلوزات': ['بناطيل', 'جاكيتات ومعاطف'],
+      'بناطيل': ['بلوزات', 'جاكيتات ومعاطف'],
+      'فساتين': ['جاكيتات ومعاطف'],
+      'أطقم': ['جاكيتات ومعاطف'],
+      'جاكيتات ومعاطف': ['بلوزات', 'بناطيل', 'فساتين']
+    };
+    const ownedIds = owned.map(function (p) { return p.id; });
+    const picks = [];
+    owned.forEach(function (base) {
+      const targets = pairs[base.category] || [];
+      V.state.products.forEach(function (cand) {
+        if (ownedIds.indexOf(cand.id) !== -1 || targets.indexOf(cand.category) === -1 || V.isOutOfStock(cand)) return;
+        if (picks.some(function (s) { return s.item.id === cand.id; })) return;
+        if (picks.length < 6) picks.push({ base: base, item: cand });
+      });
+    });
+
+    return '<section class="closet">' +
+      '<div class="closet-head">' + V.icon('sparkles') + '<h3>قطعي المشتراة</h3></div>' +
+      '<div class="closet-owned">' + owned.map(function (p) {
+        return '<a href="#/product/' + p.id + '" class="closet-item">' + V.imgTag(p, p.name) + '<span>' + V.esc(p.name) + '</span></a>';
+      }).join('') + '</div>' +
+      '<div class="closet-head">' + V.icon('sparkles') + '<h3>اقتراحات تنسيق لكِ</h3></div>' +
+      (picks.length ? '<div class="closet-picks">' + picks.map(function (s) {
+        return '<a href="#/product/' + s.item.id + '" class="closet-pick">' +
+          '<div class="closet-pair">' + V.imgTag(s.base, s.base.name) + '<b>+</b>' + V.imgTag(s.item, s.item.name) + '</div>' +
+          '<span>جرّبي <b>' + V.esc(s.item.name) + '</b> مع <b>' + V.esc(s.base.name) + '</b></span>' +
+        '</a>';
+      }).join('') + '</div>' : '<p class="muted-text">لا توجد اقتراحات متاحة الآن، تابعينا لقطع جديدة.</p>') +
+    '</section>';
+  };
+
   /* ---------------- ACCOUNT ---------------- */
   function statusTimelineMini(order) {
     return orderTimelineHtml(order);
@@ -784,9 +831,12 @@
       '<a href="#/account?tab=profile" class="account-tab' + (tab === 'profile' ? ' is-active' : '') + '">' + V.icon('user') + ' بياناتي ومقاسي</a>' +
       '<a href="#/account?tab=orders" class="account-tab' + (tab === 'orders' ? ' is-active' : '') + '">' + V.icon('box') + ' طلباتي <span class="tab-count">' + V.state.orders.length + '</span></a>' +
       '<a href="#/account?tab=favorites" class="account-tab' + (tab === 'favorites' ? ' is-active' : '') + '">' + V.icon('heart') + ' المفضلة <span class="tab-count">' + V.state.favorites.length + '</span></a>' +
+      '<a href="#/account?tab=closet" class="account-tab' + (tab === 'closet' ? ' is-active' : '') + '">' + V.icon('sparkles') + ' خزانتي الذكية</a>' +
     '</div>';
 
-    if (tab === 'orders') {
+    if (tab === 'closet') {
+      html += V.closetHtml();
+    } else if (tab === 'orders') {
       const highlight = params.highlight || '';
       const list = V.state.orders;
       html += '<div class="track-box">' +
