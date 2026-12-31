@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>أزياء فيردا | ملابس نسائية بأناقة تليق بكِ</title>
+  <meta name="description" content="أزياء فيردا — متجر ملابس نسائية: فساتين، بلوزات، بناطيل وأطقم مختارة بعناية. مقاسكِ التلقائي من وزنكِ، دفع عند الاستلام أو بالبطاقة، مفاجأة يومية وتصويت لأجمل القطع.">
+  <meta name="theme-color" content="#7a2e45">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="أزياء فيردا">
+  <meta property="og:title" content="أزياء فيردا | لأناقتكِ حكاية">
+  <meta property="og:description" content="قطع نسائية مختارة بعناية، مقاسكِ من وزنكِ، دفع عند الاستلام، ومفاجأة جديدة كل يوم.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/icon-512.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/ElMessiri-400-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/Tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/fonts/fonts.css">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <link rel="stylesheet" href="./assets/css/admin.css">
+</head>
+<body>
+  <a class="skip-link" href="#view" id="skip-link">تجاوز إلى المحتوى</a>
+
+  <div class="announce-bar" id="announce-bar">
+    <div class="container announce-inner">
+      <span>✦ مفاجأة اليوم: خصم <b>20%</b> بكود <b>FIRDA20</b> — توصيل لجميع المدن خلال 2–5 أيام</span>
+      <a href="#/surprise" class="announce-link">اكتشفي المفاجأة</a>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#/home" class="logo" aria-label="أزياء فيردا — الصفحة الرئيسية">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 15.5v-3.2c0-2.6 2.3-4.5 4.6-3.8 1.9.5 3 2.3 2.8 4.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path><path d="M24 15.5 41 29H7L24 15.5Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"></path><circle cx="24" cy="24.5" r="2.6" fill="#d8ae74"></circle></svg>
+        </span>
+        <span class="logo-text">
+          <strong>أزياء فيردا</strong>
+          <small>لأناقتكِ حكاية</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#/home" data-nav="home">الرئيسية</a>
+        <a href="#/shop" data-nav="shop">المتجر</a>
+        <a href="#/vote" data-nav="vote">مسابقة الأجمل</a>
+        <a href="#/surprise" data-nav="surprise">مفاجأة اليوم</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn hide-sm" id="header-search-btn" aria-label="البحث في المتجر" title="البحث">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+        </button>
+        <a href="https://wa.me/9647800055513" class="icon-btn hide-sm" id="header-wa-btn" data-wa="general" target="_blank" rel="noopener" aria-label="راسلينا عبر واتساب" title="راسلينا واتساب">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path></svg>
+        </a>
+        <a href="#/notifications" class="icon-btn" id="bell-btn" aria-label="الإشعارات" title="الإشعارات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21a2.2 2.2 0 0 0 4 0"></path></svg>
+          <span class="badge" id="bell-badge">5</span>
+        </a>
+        <a href="#/cart" class="icon-btn" id="header-cart-btn" aria-label="سلة التسوق" title="السلة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+          <span class="badge" id="cart-badge" hidden>0</span>
+        </a>
+        <a href="#/account" class="icon-btn hide-sm" id="account-btn" aria-label="حسابي" title="حسابي">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"></path></svg>
+        </a>
+        <button type="button" class="icon-btn mobile-only-btn" id="mobile-search-btn" aria-label="البحث في المتجر" title="البحث">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1" aria-live="polite"></main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#/home" class="logo logo--light" aria-label="أزياء فيردا">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 15.5v-3.2c0-2.6 2.3-4.5 4.6-3.8 1.9.5 3 2.3 2.8 4.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path><path d="M24 15.5 41 29H7L24 15.5Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"></path><circle cx="24" cy="24.5" r="2.6" fill="#d8ae74"></circle></svg>
+          </span>
+          <span class="logo-text"><strong>أزياء فيردا</strong><small>لأناقتكِ حكاية</small></span>
+        </a>
+        <p>قطع نسائية مختارة بعناية لتواكب أناقتكِ في كل مناسبة. مقاسكِ التلقائي، توصيل لبابكِ، ومفاجأة جديدة كل يوم.</p>
+        <a class="footer-wa" href="https://wa.me/9647800055513" data-wa="general" target="_blank" rel="noopener" aria-label="راسلينا عبر واتساب">
+          <span class="footer-wa-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path></svg>
+          </span>
+          <span class="footer-wa-text">
+            <strong>راسلينا عبر واتساب</strong>
+            <small dir="ltr" data-wa-phone>0780 005 513</small>
+          </span>
+        </a>
+        <button type="button" class="btn btn-outline-light btn-sm" id="footer-install-btn">ثبّتي التطبيق على هاتفكِ</button>
+      </div>
+      <div class="footer-col">
+        <h4>تسوّقي</h4>
+        <a href="#/shop">كل القطع</a>
+        <a href="#/shop?category=%D9%81%D8%B3%D8%A7%D8%AA%D9%8A%D9%86">الفساتين</a>
+        <a href="#/shop?category=%D8%A8%D9%84%D9%88%D8%B2%D8%A7%D8%AA">البلوزات</a>
+        <a href="#/shop?category=%D8%AC%D8%A7%D9%83%D9%8A%D8%AA%D8%A7%D8%AA%20%D9%88%D9%85%D8%B9%D8%A7%D8%B7%D9%81">الجاكيتات والمعاطف</a>
+      </div>
+      <div class="footer-col">
+        <h4>اكتشفي</h4>
+        <a href="#/vote">مسابقة الأجمل</a>
+        <a href="#/surprise">مفاجأة اليوم</a>
+        <a href="#/notifications">الإشعارات</a>
+        <a href="#/account?tab=orders">تتبّع طلبكِ</a>
+        <a href="#/home" data-owner-open="1">دخول المالكة</a>
+      </div>
+      <div class="footer-col footer-pay">
+        <h4>طرق الدفع</h4>
+        <div class="pay-badges">
+          <span class="pay-badge">الدفع عند الاستلام</span>
+          <span class="pay-badge">مدى</span>
+          <span class="pay-badge">فيزا</span>
+          <span class="pay-badge">ماستركارد</span>
+        </div>
+        <p class="footer-note">الدفع بالبطاقة في الوضع التجريبي حالياً — لا يتم خصم أي مبلغ عند اختياره.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="footer-year">2026</span> أزياء فيردا. جميع الحقوق محفوظة.</span>
+      <span>صُنع بحبّ لكل أنثى ✦</span>
+      <span>حقوق وتصميم احمد رحيم عوفي — <a href="tel:07811711441" dir="ltr">07811711441</a></span>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="التنقل السفلي">
+    <a href="#/home" data-bnav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>
+      <span>الرئيسية</span>
+    </a>
+    <a href="#/shop" data-bnav="shop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+      <span>المتجر</span>
+    </a>
+    <a href="#/vote" data-bnav="vote" class="bottom-vote">
+      <span class="vote-orb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.7-9.2C.6 8 3 4.5 6.5 4.5c2 0 3.6 1 4.6 2.6.9-1.6 2.5-2.6 4.5-2.6 3.5 0 5.9 3.5 4.2 7.3C19.5 16.4 12 21 12 21Z"></path></svg></span>
+      <span>التصويت</span>
+    </a>
+    <a href="#/cart" data-bnav="cart">
+      <span class="bnav-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+        <span class="badge" id="bottom-cart-badge" hidden>0</span>
+      </span>
+      <span>السلة</span>
+    </a>
+    <a href="#/account" data-bnav="account">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"></path></svg>
+      <span>حسابي</span>
+    </a>
+  </nav>
+
+  <a id="wa-fab" class="wa-fab" href="https://wa.me/9647800055513" data-wa="general" target="_blank" rel="noopener" aria-label="راسلينا عبر واتساب">
+    <span class="wa-fab-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path></svg>
+    </span>
+    <span class="wa-fab-text">
+      <strong>راسلينا واتساب</strong>
+      <small dir="ltr" data-wa-phone>0780 005 513</small>
+    </span>
+  </a>
+
+  <div id="install-banner" class="install-banner" hidden>
+    <img src="./assets/icon-192.png" alt="" width="40" height="40">
+    <div class="install-banner-text">
+      <strong>ثبّتي تطبيق أزياء فيردا</strong>
+      <span>تجربة أسرع وإشعارات فورية على هاتفكِ</span>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="install-banner-btn">تثبيت</button>
+    <button type="button" class="icon-btn" id="install-banner-close" aria-label="إغلاق">✕</button>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toasts" class="toasts" aria-live="assertive" aria-atomic="true"></div>
+
+  <noscript>
+    <div style="padding:24px;text-align:center;font-family:Tahoma,sans-serif">لتشغيل تطبيق أزياء فيردا يرجى تفعيل JavaScript في المتصفح.</div>
+  </noscript>
+
+  <script defer src="./assets/js/data.js"></script>
+  <script defer src="./assets/js/ui.js"></script>
+  <script defer src="./assets/js/views.js"></script>
+  <script defer src="./assets/js/admin.js"></script>
+  <script defer src="./assets/js/cloud.js"></script>
+  <script defer src="./assets/js/main.js"></script>
+</body>
+</html>
