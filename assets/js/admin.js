@@ -429,6 +429,10 @@
             '</div>' +
           '</div>' +
 
+          '<div class="form-grid-2">' +
+            '<label class="field"><span>اللون</span><input type="text" name="color" class="input" value="' + V.esc(p && p.color ? p.color : '') + '" placeholder="مثال: وردي، أسود، بيج"></label>' +
+            '<label class="field"><span>الخامة</span><input type="text" name="fabric" class="input" value="' + V.esc(p && p.fabric ? p.fabric : '') + '" placeholder="مثال: قطن، شيفون، جينز"></label>' +
+          '</div>' +
           '<label class="field"><span>وصف القطعة</span><textarea name="desc" class="textarea" rows="3" placeholder="يُنشأ تلقائيًا عند الحفظ إن تُرك فارغًا، أو اضغطي الزر أدناه...">' + V.esc(p ? p.desc : '') + '</textarea>' +
             '<button type="button" class="btn btn-sm btn-outline" data-gen-desc="1" style="margin-top:8px;align-self:flex-start">إنشاء وصف تلقائي</button></label>' +
           '<label class="field"><span>تعليمات العناية (اختياري)</span><input type="text" name="care" class="input" value="' + V.esc(p && p.care ? p.care : '') + '" placeholder="مثال: غسل بارد على 30°"></label>' +
@@ -512,6 +516,8 @@
     const opener = DESC_OPENERS[d.category] || 'قطعة مميزة تجمع بين الأناقة والراحة لتناسب ذوقكِ اليومي.';
     const parts = [opener];
     if (d.name) parts.push('«' + d.name + '» قطعة تتميز بتصميمها العصري.');
+    if (d.color) parts.push('تأتي باللون ' + d.color + '.');
+    if (d.fabric) parts.push('مصنوعة من خامة ' + d.fabric + '.');
     if (d.sizes && d.sizes.length) parts.push('متوفرة بالمقاسات: ' + d.sizes.join('، ') + '.');
     if (d.isNew) parts.push('وصلت حديثًا إلى المتجر.');
     if (d.care) parts.push('طريقة العناية: ' + d.care + '.');
@@ -530,7 +536,9 @@
       category: String(form.querySelector('input[name="category"]').value || '').trim(),
       sizes: sizes,
       isNew: !!(isNewEl && isNewEl.checked),
-      care: String(form.querySelector('input[name="care"]').value || '').trim()
+      care: String(form.querySelector('input[name="care"]').value || '').trim(),
+      color: String(form.querySelector('input[name="color"]').value || '').trim(),
+      fabric: String(form.querySelector('input[name="fabric"]').value || '').trim()
     });
     V.toast('تم إنشاء الوصف، يمكنكِ تعديله قبل الحفظ.', 'success');
   }
@@ -546,7 +554,9 @@
     const checkedSizes = Array.prototype.slice.call(form.querySelectorAll('input[name="sizes"]:checked')).map(function (c) { return c.value; });
     const isNew = !!form.querySelector('input[name="isNew"]') && form.querySelector('input[name="isNew"]').checked;
     const care = String(fd.get('care') || '').trim();
-    const desc = String(fd.get('desc') || '').trim() || describeProduct({ name: name, category: category, sizes: checkedSizes, isNew: isNew, care: care });
+    const color = String(fd.get('color') || '').trim();
+    const fabric = String(fd.get('fabric') || '').trim();
+    const desc = String(fd.get('desc') || '').trim() || describeProduct({ name: name, category: category, sizes: checkedSizes, isNew: isNew, care: care, color: color, fabric: fabric });
 
     if (!name) { V.toast('اكتبي اسم القطعة أولاً.', 'error'); return; }
     if (isNaN(price) || price < 0) { V.toast('أدخلي سعراً صحيحاً للقطعة.', 'error'); return; }
@@ -578,7 +588,9 @@
       stock: stock,
       sizes: checkedSizes,
       desc: desc || prev && prev.desc || '',
-      care: care
+      care: care,
+      color: color,
+      fabric: fabric
     };
 
     if (prev) {
