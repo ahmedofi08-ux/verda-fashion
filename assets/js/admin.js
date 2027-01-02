@@ -404,7 +404,7 @@
           '<input type="hidden" name="imageData" id="apm-image-data" value="' + V.esc(curImg && !isUrlImage ? curImg : '') + '">' +
           '<div class="form-grid-2">' +
             '<label class="field"><span>اسم القطعة *</span><input type="text" name="name" class="input" required value="' + V.esc(p ? p.name : '') + '" placeholder="مثال: فستان «ورد» الناعم"></label>' +
-            '<label class="field"><span>الفئة *</span><input type="text" name="category" class="input" list="apm-cat-list" required value="' + V.esc(p ? p.category : 'فساتين') + '"><datalist id="apm-cat-list">' + catList + '</datalist></label>' +
+            '<label class="field"><span>الفئة *</span><input type="text" name="category" class="input" list="apm-cat-list" required value="' + V.esc(p ? p.category : '') + '" placeholder="مثال: بناطيل"><datalist id="apm-cat-list">' + catList + '</datalist></label>' +
             '<label class="field"><span>السعر الحالي * (' + V.esc(V.state.settings.currency) + ')</span><input type="number" name="price" class="input" min="0" step="any" required value="' + (p ? p.price : '') + '" placeholder="مثال: 250"></label>' +
             '<label class="field"><span>سعر التكلفة (لحسابكِ فقط ولا يظهر للزبونات)</span><input type="number" name="cost" class="input" min="0" step="any" value="' + (V.state.costs[p ? p.id : 0] || '') + '"></label>' +
             '<label class="field"><span>السعر قبل الخصم (0 = بدون خصم)</span><input type="number" name="oldPrice" class="input" min="0" step="any" value="' + (p && p.oldPrice ? p.oldPrice : 0) + '"></label>' +
@@ -512,8 +512,22 @@
     'أطقم': 'طقم متناسق يمنحكِ إطلالة كاملة وأنيقة بخطوة واحدة.'
   };
 
+  const DESC_TYPES = [
+    { words: ['بنطلون', 'بنطرون', 'بنطال', 'بناطيل'], text: 'بنطلون بقصّة متوازنة وخامة مريحة، يمنحكِ حضورًا أنيقًا بلا تعب.' },
+    { words: ['فستان', 'فساتين'], text: DESC_OPENERS['فساتين'] },
+    { words: ['بلوزة', 'بلوزه', 'بلوزات', 'قميص', 'توب', 'تيشيرت'], text: DESC_OPENERS['بلوزات'] },
+    { words: ['جاكيت', 'جاكيتات', 'معطف', 'سترة', 'كارديجان', 'كارديغان'], text: DESC_OPENERS['جاكيتات ومعاطف'] },
+    { words: ['طقم', 'اطقم', 'أطقم'], text: DESC_OPENERS['أطقم'] },
+    { words: ['تنورة', 'تنوره'], text: 'تنورة أنيقة بقصّة متناسقة، تمنحكِ إطلالة عصرية ومريحة.' },
+    { words: ['عباية', 'عباءة'], text: 'عباية أنيقة بتفاصيل راقية، تجمع بين الوقار والأناقة.' }
+  ];
+
   function describeProduct(d) {
-    const opener = DESC_OPENERS[d.category] || 'قطعة مميزة تجمع بين الأناقة والراحة لتناسب ذوقكِ اليومي.';
+    const name = d.name || '';
+    const byName = DESC_TYPES.find(function (t) {
+      return t.words.some(function (w) { return name.indexOf(w) !== -1; });
+    });
+    const opener = byName ? byName.text : (DESC_OPENERS[d.category] || 'قطعة مميزة تجمع بين الأناقة والراحة لتناسب ذوقكِ اليومي.');
     const parts = [opener];
     if (d.name) parts.push('«' + d.name + '» قطعة تتميز بتصميمها العصري.');
     if (d.color) parts.push('تأتي باللون ' + d.color + '.');
