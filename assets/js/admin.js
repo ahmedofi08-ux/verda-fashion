@@ -621,6 +621,7 @@
     V.state.costs[prod.id] = Math.max(0, parseFloat(fd.get('cost')) || 0);
     V.save.costs();
     if (V.cloud && V.cloud.hasSession()) V.cloud.saveCosts();
+    if (!prev && V.cloud && V.cloud.hasSession()) V.cloud.notifyNewProduct(prod, V.productImgSrc(prod));
     V.closeModal();
     V.toast(prev ? 'تم حفظ تعديلات القطعة ✓' : 'تمت إضافة «' + name + '» إلى المتجر ✓', 'success');
     if (V.renderRoute) V.renderRoute({ keepScroll: true });

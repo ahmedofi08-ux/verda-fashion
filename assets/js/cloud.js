@@ -134,6 +134,28 @@
     }).catch(function () { return null; });
   };
 
+  V.cloud.notifyNewProduct = function (p, photoUrl) {
+    return accessToken().then(function (token) {
+      if (!token) return false;
+      return fetch(SUPABASE_URL + '/functions/v1/notify-product', {
+        method: 'POST',
+        headers: authHeaders(token),
+        body: JSON.stringify({
+          name: p.name,
+          url: V.assetUrl('') + '#/product/' + p.id,
+          image: /^https:/.test(photoUrl || '') ? photoUrl : ''
+        })
+      }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        V.toast('تم إرسال إشعار القطعة الجديدة للزبونات ✓', 'success');
+        return true;
+      }).catch(function () {
+        V.toast('تعذّر إرسال إشعار القطعة الجديدة.', 'error');
+        return false;
+      });
+    });
+  };
+
   V.cloud.submitOrder = function (order) {
     return fetch(SUPABASE_URL + '/rest/v1/orders', {
       method: 'POST',
