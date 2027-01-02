@@ -508,8 +508,18 @@
 
     // Register service worker for offline caching (HTTPS / localhost only)
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      const hadController = !!navigator.serviceWorker.controller;
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController || reloaded) return;
+        reloaded = true;
+        location.reload();
+      });
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () { /* ignore SW errors */ });
+        navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then(function (reg) {
+          reg.update();
+          setInterval(function () { reg.update(); }, 300000);
+        }).catch(function () { /* ignore SW errors */ });
       });
     }
   }
