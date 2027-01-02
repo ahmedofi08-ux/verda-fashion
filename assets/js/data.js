@@ -240,6 +240,7 @@
     currency: 'د.ع',
     deliveryFee: 5000,
     freeShippingOver: 100000,
+    freeShippingEnabled: true,
     couponCode: 'FIRDA20',
     couponPercent: 20,
     announcement: '✦ مفاجأة اليوم: خصم 20% بكود FIRDA20 — توصيل لجميع المدن خلال 2–5 أيام',
@@ -459,7 +460,8 @@
     const afterDiscount = Math.max(0, subtotal - discount);
     const freeOver = Number(s.freeShippingOver) || 0;
     const baseFee = Math.max(0, Number(s.deliveryFee) || 0);
-    const shipping = count === 0 ? 0 : (freeOver > 0 && afterDiscount >= freeOver ? 0 : baseFee);
+    const freeOn = s.freeShippingEnabled !== false;
+    const shipping = count === 0 ? 0 : (freeOn && freeOver > 0 && afterDiscount >= freeOver ? 0 : baseFee);
     return {
       items: items,
       count: count,

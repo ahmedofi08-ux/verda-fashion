@@ -139,7 +139,7 @@
           return np;
         });
         if (cat.settings && typeof cat.settings === 'object') {
-          const pubKeys = ['storeName', 'tagline', 'whatsapp', 'currency', 'deliveryFee', 'freeShippingOver', 'couponCode', 'couponPercent', 'announcement', 'showAnnouncement'];
+          const pubKeys = ['storeName', 'tagline', 'whatsapp', 'currency', 'deliveryFee', 'freeShippingOver', 'freeShippingEnabled', 'couponCode', 'couponPercent', 'announcement', 'showAnnouncement'];
           pubKeys.forEach(function (k) {
             if (Object.prototype.hasOwnProperty.call(cat.settings, k)) V.state.settings[k] = cat.settings[k];
           });

@@ -258,7 +258,8 @@
         '<h3 class="card-title mt-24">التوصيل ورسوم الشحن</h3>' +
         '<div class="form-grid-2">' +
           '<label class="field"><span>رسوم التوصيل الأساسية</span><input type="number" name="deliveryFee" class="input" min="0" step="any" value="' + V.esc(s.deliveryFee) + '"></label>' +
-          '<label class="field"><span>توصيل مجاني للطلبات فوق (0 = بدون)</span><input type="number" name="freeShippingOver" class="input" min="0" step="any" value="' + V.esc(s.freeShippingOver) + '"></label>' +
+          '<label class="field"><span>توصيل مجاني للطلبات فوق (المبلغ بالدينار)</span><input type="number" name="freeShippingOver" class="input" min="0" step="any" value="' + V.esc(s.freeShippingOver) + '"><small class="field-hint">يعمل فقط عند تفعيل الخيار أدناه.</small></label>' +
+          '<label class="check-row"><input type="checkbox" name="freeShippingEnabled"' + (s.freeShippingEnabled !== false ? ' checked' : '') + '> <span>تفعيل التوصيل المجاني</span></label>' +
         '</div>' +
 
         '<h3 class="card-title mt-24">مفاجأة اليوم وكود الخصم</h3>' +
@@ -469,7 +470,7 @@
   }
 
   function downloadPublicCatalog() {
-    const pubKeys = ['storeName', 'tagline', 'whatsapp', 'currency', 'deliveryFee', 'freeShippingOver', 'couponCode', 'couponPercent', 'announcement', 'showAnnouncement'];
+    const pubKeys = ['storeName', 'tagline', 'whatsapp', 'currency', 'deliveryFee', 'freeShippingOver', 'freeShippingEnabled', 'couponCode', 'couponPercent', 'announcement', 'showAnnouncement'];
     const pubSettings = {};
     pubKeys.forEach(function (k) { pubSettings[k] = V.state.settings[k]; });
     const payload = {
@@ -582,6 +583,7 @@
     s.currency = currency;
     s.deliveryFee = Math.max(0, Number(fd.get('deliveryFee')) || 0);
     s.freeShippingOver = Math.max(0, Number(fd.get('freeShippingOver')) || 0);
+    s.freeShippingEnabled = !!form.querySelector('input[name="freeShippingEnabled"]:checked');
     s.couponCode = couponCode;
     s.couponPercent = couponPercent;
     s.showAnnouncement = !!form.querySelector('input[name="showAnnouncement"]:checked');

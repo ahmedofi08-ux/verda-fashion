@@ -9,7 +9,7 @@
   const SESSION_KEY = 'verda_owner_session_v1';
   const COSTS_KEY = 'verda_costs_v1';
   const SYNCED_KEY = 'verda_orders_synced_v1';
-  const PUB_SETTINGS = ['storeName', 'tagline', 'whatsapp', 'currency', 'deliveryFee', 'freeShippingOver', 'couponCode', 'couponPercent', 'announcement', 'showAnnouncement'];
+  const PUB_SETTINGS = ['storeName', 'tagline', 'whatsapp', 'currency', 'deliveryFee', 'freeShippingOver', 'freeShippingEnabled', 'couponCode', 'couponPercent', 'announcement', 'showAnnouncement'];
   let pollTimer = null;
 
   V.state.costs = V.readJSON(COSTS_KEY, {}) || {};
