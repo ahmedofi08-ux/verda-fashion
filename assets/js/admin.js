@@ -726,13 +726,20 @@
         const status = document.getElementById('apm-upload-status');
         if (status) status.textContent = 'جاري ضغط الصورة...';
         V.compressImage(file).then(function (dataUrl) {
-          const hidden = document.getElementById('apm-image-data');
-          if (hidden) hidden.value = dataUrl;
-          const urlInp = document.getElementById('apm-img-url');
-          if (urlInp) urlInp.value = '';
           const prev = document.getElementById('apm-preview');
           if (prev) prev.src = dataUrl;
-          if (status) status.textContent = 'تم تجهيز الصورة (' + Math.round(dataUrl.length / 1024) + ' كيلوبايت) — اضغطي «حفظ» لتثبيتها.';
+          if (!V.cloud.hasSession()) {
+            const hidden = document.getElementById('apm-image-data');
+            if (hidden) hidden.value = dataUrl;
+            if (status) status.textContent = 'تم تجهيز الصورة على هذا الجهاز فقط — سجّلي دخول المالكة لرفعها للرابط.';
+            return;
+          }
+          if (status) status.textContent = 'جاري رفع الصورة...';
+          return V.cloud.uploadImage(dataUrl).then(function (url) {
+            const hidden = document.getElementById('apm-image-data');
+            if (hidden) hidden.value = url || dataUrl;
+            if (status) status.textContent = url ? 'تم رفع الصورة — اضغطي «حفظ» لتثبيتها.' : 'تعذّر رفع الصورة، ستُحفظ على هذا الجهاز فقط.';
+          });
         }).catch(function (err) {
           if (status) status.textContent = '';
           V.toast(err.message || 'تعذّر رفع الصورة.', 'error');

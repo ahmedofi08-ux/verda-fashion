@@ -117,6 +117,23 @@
     });
   };
 
+  V.cloud.uploadImage = function (dataUrl) {
+    return accessToken().then(function (token) {
+      if (!token || !/^data:image\//.test(dataUrl)) return null;
+      return fetch(dataUrl).then(function (r) { return r.blob(); }).then(function (blob) {
+        const name = 'p-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
+        return fetch(SUPABASE_URL + '/storage/v1/object/product-images/' + name, {
+          method: 'POST',
+          headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'image/jpeg' },
+          body: blob
+        }).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return SUPABASE_URL + '/storage/v1/object/public/product-images/' + name;
+        });
+      });
+    }).catch(function () { return null; });
+  };
+
   V.cloud.submitOrder = function (order) {
     return fetch(SUPABASE_URL + '/rest/v1/orders', {
       method: 'POST',
@@ -172,7 +189,7 @@
       id: 'nord_' + o.id,
       title: 'طلب جديد ' + o.id,
       body: (o.customer && o.customer.name ? o.customer.name : 'زبونة') + ' — ' + V.money(o.total),
-      link: V.waUrl('🛍️ طلب جديد ' + o.id + '\n' + (o.items || []).map(function (i) { return i.name + ' (' + i.size + ')×' + i.qty; }).join('، ') + '\nالإجمالي: ' + V.money(o.total) + '\nالزبونة: ' + ((o.customer && o.customer.name) || '') + ' - ' + ((o.customer && o.customer.phone) || '')),
+      link: V.waUrl(V.buildOrderMessage(o)),
       icon: 'bag',
       read: false,
       time: Date.now()

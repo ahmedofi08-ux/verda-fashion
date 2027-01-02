@@ -593,6 +593,11 @@
     lines.push('────────────────');
     order.items.forEach(function (it, i) {
       lines.push((i + 1) + '. ' + it.name + ' — المقاس: ' + it.size + ' × ' + it.qty + ' = ' + fmt(it.price * it.qty));
+      const p = V.getProduct(it.productId);
+      if (!p) return;
+      const photo = V.productImgSrc(p);
+      if (/^https?:/i.test(photo)) lines.push('   صورة: ' + photo);
+      lines.push('   صفحة القطعة: ' + V.assetUrl('') + '#/product/' + p.id);
     });
     lines.push('────────────────');
     lines.push('المجموع الفرعي: ' + fmt(order.subtotal));
