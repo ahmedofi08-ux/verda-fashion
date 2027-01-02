@@ -429,7 +429,8 @@
             '</div>' +
           '</div>' +
 
-          '<label class="field"><span>وصف القطعة</span><textarea name="desc" class="textarea" rows="3" placeholder="وصف جذاب وواضح للقطعة...">' + V.esc(p ? p.desc : '') + '</textarea></label>' +
+          '<label class="field"><span>وصف القطعة</span><textarea name="desc" class="textarea" rows="3" placeholder="يُنشأ تلقائيًا عند الحفظ إن تُرك فارغًا، أو اضغطي الزر أدناه...">' + V.esc(p ? p.desc : '') + '</textarea>' +
+            '<button type="button" class="btn btn-sm btn-outline" data-gen-desc="1" style="margin-top:8px;align-self:flex-start">إنشاء وصف تلقائي</button></label>' +
           '<label class="field"><span>تعليمات العناية (اختياري)</span><input type="text" name="care" class="input" value="' + V.esc(p && p.care ? p.care : '') + '" placeholder="مثال: غسل بارد على 30°"></label>' +
 
           '<div class="modal-actions-row">' +
@@ -499,6 +500,41 @@
     }
   }
 
+  const DESC_OPENERS = {
+    'فساتين': 'فستان أنيق يجمع بين الرقي والراحة، ويمنحكِ إطلالة مميزة في كل مناسبة.',
+    'بلوزات': 'بلوزة عصرية بتفاصيل مريحة، تُنسّق بسهولة مع أغلب القطع لإطلالة يومية أنيقة.',
+    'بناطيل': 'بنطلون بقصّة متوازنة وخامة مريحة، يمنحكِ حضورًا أنيقًا بلا تعب.',
+    'جاكيتات ومعاطف': 'قطعة خارجية أنيقة تضيف لمسة راقية على إطلالتكِ وتمنحكِ دفئًا بأناقة.',
+    'أطقم': 'طقم متناسق يمنحكِ إطلالة كاملة وأنيقة بخطوة واحدة.'
+  };
+
+  function describeProduct(d) {
+    const opener = DESC_OPENERS[d.category] || 'قطعة مميزة تجمع بين الأناقة والراحة لتناسب ذوقكِ اليومي.';
+    const parts = [opener];
+    if (d.name) parts.push('«' + d.name + '» قطعة تتميز بتصميمها العصري.');
+    if (d.sizes && d.sizes.length) parts.push('متوفرة بالمقاسات: ' + d.sizes.join('، ') + '.');
+    if (d.isNew) parts.push('وصلت حديثًا إلى المتجر.');
+    if (d.care) parts.push('طريقة العناية: ' + d.care + '.');
+    return parts.join(' ');
+  }
+
+  function fillDescFromForm() {
+    const form = document.getElementById('admin-product-form');
+    if (!form) return;
+    const area = form.querySelector('textarea[name="desc"]');
+    if (!area) return;
+    const sizes = Array.prototype.slice.call(form.querySelectorAll('input[name="sizes"]:checked')).map(function (c) { return c.value; });
+    const isNewEl = form.querySelector('input[name="isNew"]');
+    area.value = describeProduct({
+      name: String(form.querySelector('input[name="name"]').value || '').trim(),
+      category: String(form.querySelector('input[name="category"]').value || '').trim(),
+      sizes: sizes,
+      isNew: !!(isNewEl && isNewEl.checked),
+      care: String(form.querySelector('input[name="care"]').value || '').trim()
+    });
+    V.toast('تم إنشاء الوصف، يمكنكِ تعديله قبل الحفظ.', 'success');
+  }
+
   function handleProductForm(form) {
     const fd = new FormData(form);
     const idRaw = String(fd.get('id') || '').trim();
@@ -509,8 +545,8 @@
     const stock = Math.max(0, parseInt(fd.get('stock'), 10) || 0);
     const checkedSizes = Array.prototype.slice.call(form.querySelectorAll('input[name="sizes"]:checked')).map(function (c) { return c.value; });
     const isNew = !!form.querySelector('input[name="isNew"]') && form.querySelector('input[name="isNew"]').checked;
-    const desc = String(fd.get('desc') || '').trim();
     const care = String(fd.get('care') || '').trim();
+    const desc = String(fd.get('desc') || '').trim() || describeProduct({ name: name, category: category, sizes: checkedSizes, isNew: isNew, care: care });
 
     if (!name) { V.toast('اكتبي اسم القطعة أولاً.', 'error'); return; }
     if (isNaN(price) || price < 0) { V.toast('أدخلي سعراً صحيحاً للقطعة.', 'error'); return; }
@@ -668,6 +704,12 @@
   V.admin.handle = function (type, e) {
     const target = e.target;
     if (!target) return;
+
+    if (type === 'click' && target.closest && target.closest('[data-gen-desc]')) {
+      e.preventDefault();
+      fillDescFromForm();
+      return;
+    }
 
     if (type === 'submit') {
       const fid = target.getAttribute ? target.getAttribute('id') : '';
