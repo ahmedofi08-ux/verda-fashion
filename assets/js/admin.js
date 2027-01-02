@@ -556,7 +556,12 @@
     const care = String(fd.get('care') || '').trim();
     const color = String(fd.get('color') || '').trim();
     const fabric = String(fd.get('fabric') || '').trim();
-    const desc = String(fd.get('desc') || '').trim() || describeProduct({ name: name, category: category, sizes: checkedSizes, isNew: isNew, care: care, color: color, fabric: fabric });
+    const prevForDesc = idRaw ? V.getProduct(Number(idRaw)) : null;
+    const autoDesc = describeProduct({ name: name, category: category, sizes: checkedSizes, isNew: isNew, care: care, color: color, fabric: fabric });
+    const typedDesc = String(fd.get('desc') || '').trim();
+    const prevAutoDesc = prevForDesc ? describeProduct({ name: prevForDesc.name, category: prevForDesc.category, sizes: prevForDesc.sizes || [], isNew: !!prevForDesc.isNew, care: prevForDesc.care || '', color: prevForDesc.color || '', fabric: prevForDesc.fabric || '' }) : '';
+    const wasAutoDesc = !prevForDesc || !prevForDesc.desc || prevForDesc.desc === prevAutoDesc;
+    const desc = !typedDesc || (wasAutoDesc && typedDesc === (prevForDesc && prevForDesc.desc)) ? autoDesc : typedDesc;
 
     if (!name) { V.toast('اكتبي اسم القطعة أولاً.', 'error'); return; }
     if (isNaN(price) || price < 0) { V.toast('أدخلي سعراً صحيحاً للقطعة.', 'error'); return; }
